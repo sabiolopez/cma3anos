@@ -57,6 +57,7 @@ footer .eyebrow{color:#b78b12}
 .hero .countdown{margin:30px auto 0}
 .hero .countdown>p{margin:0 0 14px;font-size:12px;font-weight:400;color:var(--muted);letter-spacing:.1em}
 .hero .clock{gap:32px;align-items:flex-start}
+.hero .clock[hidden]{display:none}
 .hero .clock strong{font-size:48px;font-weight:500;line-height:1.1}
 .hero .clock small{display:block;margin-top:7px}
 .hero .clock i{font-size:26px;line-height:1.7}
@@ -66,7 +67,7 @@ footer .eyebrow{color:#b78b12}
 @media(max-width:650px){
 .hero{padding:35px 24px 48px}
 .hero .countdown{margin-top:28px}
-.hero .clock{gap:24px}
+.hero .clock{gap:clamp(6px, 2vw, 16px)}
 .hero .clock strong{font-size:40px}
 .hero .date{margin-top:32px;font-size:16px;max-width:300px}
 .hero .intro{margin-top:24px;margin-bottom:24px}
@@ -402,11 +403,24 @@ footer .signature .festa-wordmark{width:220px;height:auto;margin:0 auto}
 @media(max-width:380px){#lembrancas .souvenir-order{padding-inline:16px}}
 </style><link rel="stylesheet" href="assets/palette.css"></head><body><div class="ambient-light" aria-hidden="true"><span></span><span></span></div>
 <div class="hero-band"><header class="site-header"><a href="#inicio" aria-label="CMA Brasil, início"><img src="assets/logo-cma.svg" alt="Crystal Meth Anonymous"></a><nav aria-label="Navegação principal"><a href="#comunidade"><span class="nav-full">Confirmar presença</span><span class="nav-short">Presença</span></a><a href="#contribuir">Contribuir</a><a href="#lembrancas">Lembranças</a></nav></header>
-<div class="hero" id="inicio"><div class="title-wrap"><h1><img src="assets/logo-festa.svg" alt="Esperança" class="festa-wordmark"></h1><svg class="underline" viewBox="0 0 500 25" aria-hidden="true"><path d="M3 18Q190 0 490 10M100 24Q320 9 450 17" fill="none" stroke="#004642" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="countdown"><p>Contagem regressiva · faltam</p><div class="clock" aria-label="Contagem regressiva para 13 de dezembro"><div><strong id="days">63</strong><small>dias</small></div><i>:</i><div><strong id="hours">00</strong><small>horas</small></div><i>:</i><div><strong id="minutes">00</strong><small>minutos</small></div></div></div><svg class="motif motif-flower hero-motif" viewBox="0 0 100 110" fill="none" aria-hidden="true"><path d="M51 102Q35 60 54 25M46 71Q15 74 19 52Q41 47 46 71M47 59Q76 58 79 39Q54 36 47 59" stroke="#004642" stroke-width="2" stroke-linecap="round"/><path d="M54 30C10 43 17 8 44 20C29-12 70-4 61 19C93-3 105 32 70 30C92 57 52 66 54 30Z" fill="#f4cf50"/><circle cx="57" cy="28" r="6" fill="#004642"/></svg></div>
+<div class="hero" id="inicio"><div class="title-wrap"><h1><img src="assets/logo-festa.svg" alt="Esperança" class="festa-wordmark"></h1><svg class="underline" viewBox="0 0 500 25" aria-hidden="true"><path d="M3 18Q190 0 490 10M100 24Q320 9 450 17" fill="none" stroke="#004642" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+  <div class="countdown">
+    <p id="countdown-status" role="status"></p>
+    <div id="event-clock" class="clock" role="timer" aria-labelledby="countdown-status" hidden>
+      <div><strong id="days"></strong><small>dias</small></div>
+      <i aria-hidden="true">:</i>
+      <div><strong id="hours"></strong><small>horas</small></div>
+      <i aria-hidden="true">:</i>
+      <div><strong id="minutes"></strong><small>minutos</small></div>
+      <i aria-hidden="true">:</i>
+      <div><strong id="seconds"></strong><small>segundos</small></div>
+    </div>
+  </div>
+  <svg class="motif motif-flower hero-motif" viewBox="0 0 100 110" fill="none" aria-hidden="true"><path d="M51 102Q35 60 54 25M46 71Q15 74 19 52Q41 47 46 71M47 59Q76 58 79 39Q54 36 47 59" stroke="#004642" stroke-width="2" stroke-linecap="round"/><path d="M54 30C10 43 17 8 44 20C29-12 70-4 61 19C93-3 105 32 70 30C92 57 52 66 54 30Z" fill="#f4cf50"/><circle cx="57" cy="28" r="6" fill="#004642"/></svg></div>
 </div>
 <main><section id="mensagem" class="celebration-message dark-community" aria-labelledby="message-title"><div><span class="eyebrow">CMA Brasil · 3 anos de Esperança</span><h2 id="message-title">Vivendo um dia<br>de cada vez.</h2></div><div class="message-copy"><p>Há três anos, começamos um caminho. Não sabíamos tudo o que existia pela frente, mas seguimos caminhando, um dia de cada vez.</p><p>Hoje, olhamos para trás com gratidão e reconhecemos tudo o que construímos juntos. Olhamos para o futuro com esperança, sabendo que ainda há muito caminho pela frente.</p><p>E, por hoje, fazemos uma escolha simples: continuar.</p><strong>Juntos, um dia de cada vez.</strong></div></section><section id="programacao" class="event-section">
 <div class="event-summary"><span class="eyebrow">O nosso encontro</span><h2>Um dia para celebrar.<br>Um caminho para seguir juntos.</h2><p class="lead">Partilhas, reencontros e gratidão pela nossa caminhada.</p><div class="event-date-line"><strong>13 dezembro</strong><div><span>Domingo · 2026</span><span>Das 16h às 19h · São Paulo</span></div></div></div>
-<div class="program-layout"><h3>Programação</h3><ol class="event-timeline"><li><time>16h</time><div><h4>Recepção e abertura</h4><p>Chegada dos participantes, acolhimento e boas-vindas.</p></div></li><li><time>16h30</time><div><h4>A história do CMA Brasil</h4></div></li><li><time>17h</time><div><h4>Partilhas</h4><p>Experiências de recuperação e a caminhada construída nesses três anos.</p></div></li><li><time>18h</time><div><h4>Confraternização</h4><p>Bolo, alimentação, conversas e reencontros.</p></div></li><li><time>19h</time><div><h4>Encerramento</h4><p>Um momento de gratidão e continuidade.</p></div></li></ol></div></section>
+<div class="program-layout"><h3>Programação</h3><ol class="event-timeline"><li><time id="event-start" datetime="2026-12-13T16:00:00-03:00">16h</time><div><h4>Recepção e abertura</h4><p>Chegada dos participantes, acolhimento e boas-vindas.</p></div></li><li><time>16h30</time><div><h4>A história do CMA Brasil</h4></div></li><li><time>17h</time><div><h4>Partilhas</h4><p>Experiências de recuperação e a caminhada construída nesses três anos.</p></div></li><li><time>18h</time><div><h4>Confraternização</h4><p>Bolo, alimentação, conversas e reencontros.</p></div></li><li><time>19h</time><div><h4>Encerramento</h4><p>Um momento de gratidão e continuidade.</p></div></li></ol></div></section>
 <div class="community dark-community" id="comunidade"><section class="rsvp-section presence-section"><img class="accessory accessory-flower" src="assets/flor-palette.svg" alt=""><div><span class="eyebrow">Vamos preparar esse encontro juntos</span><h2>Confirme sua presença.</h2><p class="lead">Responda à enquete fixada no grupo do CMA no WhatsApp e indique se você vai participar do evento. Sua resposta nos ajuda a preparar esse encontro.</p></div><svg class="presence-whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.52 3.48A11.91 11.91 0 0 0 12.05 0C5.47 0 .11 5.35.1 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.25-1.64a11.93 11.93 0 0 0 5.8 1.48h.01C18.64 23.84 24 18.49 24 11.9c0-3.19-1.24-6.18-3.48-8.42zM12.06 21.82h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.71.97.99-3.62-.23-.37a9.88 9.88 0 0 1-1.52-5.27c0-5.48 4.46-9.94 9.95-9.94a9.88 9.88 0 0 1 7.03 2.92 9.88 9.88 0 0 1 2.91 7.04c0 5.48-4.46 9.94-9.94 9.94zm5.45-7.44c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.3 1.26.48 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg></section></div>
 <section class="location" id="local"><div class="photo"><img src="assets/cma.png" alt="Fachada da Comunidade Santa Teresinha e São Francisco, na Rua Araquã, em São Paulo" loading="lazy"></div><div><span class="eyebrow">03 / Nosso espaço de encontro</span><h2 style="margin-top:20px">Um lugar para<br><em>nos encontrar.</em></h2><p class="lead">O mesmo espaço que acolhe as nossas reuniões presenciais em São Paulo vai acolher esse momento da nossa história.</p><address><strong>Rua Araquã, 25</strong><br>Bela Vista · São Paulo/SP</address><p class="note">Orientações de acesso serão adicionadas em breve.</p></div></section>
 <div class="community contribution-section dark-community" id="contribuir"><section class="rsvp-section"><div><span class="eyebrow">Sétima Tradição</span><h2>Ajude a preparar o nosso encontro.</h2><p class="lead">As contribuições voluntárias dos membros ajudam a custear a celebração. Qualquer valor ajuda. Sua presença é o mais importante.</p></div><div class="pix-block contribution-pix"><span class="eyebrow">Chave Pix · e-mail</span><strong>fabioatnyc@gmail.com</strong><button type="button" class="button" id="copy-pix">Copiar chave Pix</button><p id="pix-status" class="status" role="status"></p><figure class="contribution-qr"><figcaption>Ou escaneie o QR code</figcaption><img src="assets/pix-qrcode.png" alt="QR code Pix para contribuir com a celebração do CMA Brasil" width="399" height="387" loading="lazy"></figure><p class="pix-instruction">Ao fazer o Pix, escreva <b>CMA 3 anos</b> no campo de mensagem para identificar sua contribuição.</p></div></section></div>
@@ -448,7 +462,37 @@ footer .signature .festa-wordmark{width:220px;height:auto;margin:0 auto}
 <dialog id="souvenir-dialog" aria-labelledby="souvenir-title"><button type="button" class="close-dialog" id="close-souvenir" aria-label="Fechar lembranças">×</button><span class="eyebrow">Lembranças · Esperança</span><h2 id="souvenir-title">Quero uma lembrança</h2><p class="souvenir-price" id="souvenir-price"></p><p class="note">Preencha seus dados para a organização entrar em contato.</p><form id="souvenir-form"><label for="souvenir-name">Nome</label><input id="souvenir-name" name="name" required maxlength="80" autocomplete="given-name"><label for="souvenir-phone">Telefone com DDD</label><input id="souvenir-phone" name="phone" type="tel" required maxlength="24" autocomplete="tel"><label for="souvenir-product">Qual lembrança você quer?</label><select id="souvenir-product" name="product" required><option>Camiseta</option><option>Caneca</option></select><div id="souvenir-size-wrap"><label for="souvenir-size">Tamanho da camiseta</label><select id="souvenir-size" name="size"><option value=""></option><option>P</option><option>M</option><option>G</option><option>GG</option></select></div><button type="submit" class="button">Registrar meu interesse</button><p class="status" role="status" id="souvenir-status"></p></form></dialog></main>
 <footer><div class="signature"><img src="assets/logo-festa.svg" alt="Esperança" class="festa-wordmark"></div><p class="note">13 de dezembro de 2026 · São Paulo</p><p>Um dia de cada vez.</p><img src="assets/logo-cma.svg" alt="Crystal Meth Anonymous"><p><a href="https://www.metanfetaminaanonimos.org" target="_blank" rel="noopener noreferrer">www.metanfetaminaanonimos.org</a></p><p class="note art-credit">Arte desenvolvida por André Coelho.</p></footer>
 <script>
-const target=new Date('2026-12-13T00:00:00-03:00').getTime();function tick(){const m=Math.max(0,Math.floor((target-Date.now())/60000));document.querySelector('#days').textContent=Math.floor(m/1440);document.querySelector('#hours').textContent=String(Math.floor(m/60)%24).padStart(2,'0');document.querySelector('#minutes').textContent=String(m%60).padStart(2,'0')}tick();setInterval(tick,1000);
+const eventStart = Date.parse(document.querySelector('#event-start').dateTime);
+const eventClock = document.querySelector('#event-clock');
+const countdownStatus = document.querySelector('#countdown-status');
+const countdownDays = document.querySelector('#days');
+const countdownHours = document.querySelector('#hours');
+const countdownMinutes = document.querySelector('#minutes');
+const countdownSeconds = document.querySelector('#seconds');
+
+function updateCountdown() {
+  const remainingMs = eventStart - Date.now();
+  if (remainingMs <= 0) {
+    eventClock.hidden = true;
+    countdownStatus.textContent = 'O evento começou';
+    return;
+  }
+
+  const seconds = Math.ceil(remainingMs / 1000);
+  countdownDays.textContent = Math.floor(seconds / 86400);
+  countdownHours.textContent = String(Math.floor(seconds / 3600) % 24).padStart(2, '0');
+  countdownMinutes.textContent = String(Math.floor(seconds / 60) % 60).padStart(2, '0');
+  countdownSeconds.textContent = String(seconds % 60).padStart(2, '0');
+
+  if (eventClock.hidden) {
+    countdownStatus.textContent = 'Contagem regressiva · faltam';
+    eventClock.hidden = false;
+  }
+
+  setTimeout(updateCountdown, remainingMs % 1000 || 1000);
+}
+
+updateCountdown();
 
 const historyItems=[["16 de setembro de 1994", "Nasce o Crystal Meth Anonymous", "Em 16 de setembro de 1994, 13 pessoas participaram da primeira reunião do Crystal Meth Anonymous, em West Hollywood, Califórnia. A partir desse primeiro encontro, novas reuniões começaram a surgir e o CMA iniciou sua expansão."], ["2022", "Começa a construção do CMA Brasil", "Tem início a organização do primeiro grupo brasileiro, junto com o trabalho de tradução da literatura para o português e a preparação das primeiras reuniões."], ["13 de novembro de 2023", "A primeira reunião online em português", "Acontece a primeira reunião online do CMA Brasil em português. É o marco que dá início oficialmente à história das reuniões da irmandade no país."], ["25 de julho de 2025", "O CMA Brasil ganha seu próprio site", "O cmabr.org entra no ar, criando um espaço próprio para reunir informações sobre reuniões, literatura, recuperação e formas de contato com a irmandade."], ["3 de dezembro de 2025", "A primeira comemoração de aniversário do CMA Brasil", "A comunidade se reúne para a primeira comemoração de aniversário do CMA Brasil, celebrando sua história de recuperação, serviço e construção coletiva."], ["21 de março de 2026", "A primeira reunião presencial do CMA Brasil", "Acontece a primeira reunião presencial do CMA Brasil, em São Paulo, ampliando as possibilidades de encontro, convivência e recuperação da irmandade."], ["Hoje", "Três anos de encontros e recuperação", "Celebramos três anos de CMA Brasil com:"]];let historyIndex=0;const stops=[...document.querySelectorAll('.history-stop')];function selectHistory(index){historyIndex=index;const item=historyItems[index];document.querySelector('#history-date').textContent=item[0];document.querySelector('#history-title').textContent=item[1];document.querySelector('#history-body').textContent=item[2];document.querySelector('#history-today').hidden=index!==historyItems.length-1;document.querySelector('#history-progress').textContent=String(index+1).padStart(2,'0')+' / '+historyItems.length;stops.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));document.querySelector('#history-prev').disabled=index===0;document.querySelector('#history-next').disabled=index===historyItems.length-1;}stops.forEach((el,i)=>el.addEventListener('click',()=>selectHistory(i)));document.querySelector('#history-prev').addEventListener('click',()=>selectHistory(historyIndex-1));document.querySelector('#history-next').addEventListener('click',()=>selectHistory(historyIndex+1));
 
